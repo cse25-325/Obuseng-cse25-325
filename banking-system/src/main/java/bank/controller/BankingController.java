@@ -44,7 +44,7 @@ public class BankingController implements AutoCloseable {
         ensureDefaultEmployee();
     }
 
-    /** Opens (or creates) the database at the given JDBC URL and wires everything on top of it. */
+    /** Opens  the database at the given JDBC URL and wires everything on top of it. */
     public static BankingController create(String jdbcUrl) {
         Database db = new Database(jdbcUrl);
         CustomerDAO customers = new JdbcCustomerDAO(db);
