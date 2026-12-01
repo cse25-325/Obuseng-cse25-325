@@ -1,4 +1,3 @@
-
 {
     "version": "0.2.0",
     "configurations": [
@@ -13,6 +12,14 @@
                 "DISPLAY": ":1"
             },
             "preLaunchTask": "start-desktop"
+        },
+        {
+            "type": "java",
+            "name": "Run Banking System (Windows)",
+            "request": "launch",
+            "mainClass": "bank.Main",
+            "projectName": "banking-system",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow"
         }
     ]
 }
