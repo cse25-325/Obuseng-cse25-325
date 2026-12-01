@@ -5,7 +5,7 @@ non-functional requirements and the class diagram in your documents.
 
 ## Run it (GitHub Codespaces or locally)
 
-Requires JDK 17+ and Maven.
+Requires JDK 25 or later and Maven.
 
 ```bash
 mvn test            # unit + integration tests
