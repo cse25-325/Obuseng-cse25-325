@@ -2,7 +2,7 @@ package bank.model;
 
 import java.util.List;
 
-/** Static facts about the bank itself. */
+/* facts about the bank itself. */
 public final class Bank {
 
     public static final String NAME = "Community Bank";

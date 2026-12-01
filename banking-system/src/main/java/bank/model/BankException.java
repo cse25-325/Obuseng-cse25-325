@@ -3,7 +3,7 @@ package bank.model;
 /**
  * Base class for every business-rule failure in the system.
  * The message is always written for the end user, so the GUI can show it as-is
- * instead of crashing (non-functional requirement: friendly error messages).
+ * instead of crashing  friendly error messages.
  */
 public class BankException extends RuntimeException {
 

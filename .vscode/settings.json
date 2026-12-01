@@ -2,7 +2,7 @@
   "java.configuration.runtimes": [
     {
       "name": "JavaSE-25",
-      "path": "/usr/local/sdkman/candidates/java/current",
+      "path": "/Users/ADMIN/OneDrive - Botswana Accountancy College/CODE/Obuseng-cse25-325/candidates/java/current",
       "default": true
     }
   ]
