@@ -3,7 +3,7 @@ package bank;
 import bank.view.BankApp;
 import javafx.application.Application;
 
-/** Plain entry point (keeps JavaFX launching simple from IDEs, Maven and Codespaces). */
+/** Plain entry point ( Maven and Codespaces */
 public final class Main {
     private Main() {
     }
