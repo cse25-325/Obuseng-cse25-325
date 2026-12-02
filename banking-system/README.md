@@ -1,9 +1,8 @@
 # Banking System — CSE202 OOAD with Java (Part B)
 
-A JavaFX desktop banking application with an embedded H2 database, built to the functional and
-non-functional requirements and the class diagram in your documents.
+A JavaFX desktop banking application with an embedded H2 database,
 
-## Run it (GitHub Codespaces or locally)
+## Run witt (GitHub Codespaces or locally)
 
 Requires JDK 25 or later and Maven.
 
@@ -14,7 +13,7 @@ mvn javafx:run      # start the application
 
 In Codespaces the `.devcontainer` adds a desktop: open the forwarded port **6080** (noVNC, password `vscode`)
 and the JavaFX window appears there. The database file is created in `./data/` on first run and
-**10 sample customers are inserted automatically** when the database is empty (assignment guideline 4).
+**10 sample customers are inserted automatically** 
 
 ### Logins
 
@@ -22,19 +21,13 @@ and the JavaFX window appears there. The database file is created in `./data/` o
 |---|---|---|
 | Bank employee | `employee` | `Employee123` |
 | Sample customers | `cust01` … `cust10` | `Password1` |
-| New customer | register on the login screen | your choice (8+ chars, letter + digit) |
+| New customer | register on the login screen | your choice (4+ chars, letter + digit) |
 
 ## Architecture (assignment weeks 4–8)
-
-```
-view  (JavaFX boundary classes)      LoginView, RegisterView, CustomerView, EmployeeView, BankApp
-  │  only calls ↓                    no business logic, no DAO/SQL
-controller                           BankingController, LoginController, CustomerController,
-  │  validates + orchestrates ↓      AccountController, EmployeeController, Session
+view  (JavaFX boundary classes)      LoginView, RegisterView, CustomerView, EmployeeView, BankApp only calls ↓                    no business logic, no DAO/SQL
+controller                           BankingController, LoginController, CustomerController, validates + orchestrates ↓      AccountController, EmployeeController, Session
 model  (domain)                      Account*, Customer, BankEmployee, Transaction, Withdrawal, ...
-  │
 dao (interfaces) + dao.jdbc (JDBC)   CustomerDAO, AccountDAO, TransactionDAO, UserDAO → H2
-```
 
 * `src/main/resources/schema.sql` – database schema (customers, users, accounts, transactions).
 * Controllers depend on **DAO interfaces**, so the same logic is tested with in-memory DAOs and run with JDBC.
@@ -43,7 +36,7 @@ dao (interfaces) + dao.jdbc (JDBC)   CustomerDAO, AccountDAO, TransactionDAO, Us
 ## OOP principles demonstrated (class-diagram marks)
 
 | Principle | Where |
-|---|---|
+
 | Abstraction | `abstract class Account` (`calculateInterest()`, `getInterestRate()`, `getAccountType()` abstract) |
 | Inheritance | `SavingsAccount`, `InvestmentAccount`, `ChequeAccount` extend `Account` |
 | Interface | `Withdrawal` – implemented by Investment and Cheque, **not** Savings, so Savings can never be withdrawn from |
@@ -56,7 +49,7 @@ dao (interfaces) + dao.jdbc (JDBC)   CustomerDAO, AccountDAO, TransactionDAO, Us
 ## Requirement traceability
 
 | Requirement | Implemented in |
-|---|---|
+
 | Register with first name, surname, address; stored in DB | `CustomerController.register`, `JdbcCustomerDAO` |
 | Open one or many Savings / Investment / Cheque accounts | `AccountController.openAccount`, `BankEmployee.openAccount` |
 | Cheque needs employer name + address | `ChequeAccount.validateEmployment` |
@@ -72,6 +65,5 @@ dao (interfaces) + dao.jdbc (JDBC)   CustomerDAO, AccountDAO, TransactionDAO, Us
 
 * **Interest** follows the brief literally: 0.05 % and 5 % *per month* on the current balance. Cheque accounts pay none.
 * **Cheque withdrawals** are "any amount" up to the available balance (no overdraft).
-* The class diagram's `BankingDatabase` is realised as the four DAO interfaces + JDBC classes, and `Bank` holds bank-wide constants.
-* Integration tests exercise controller → model → JDBC → H2 (the GUI only forwards to those same controller calls).
-  See `docs/INTEGRATION_TEST_REPORT.md`.
+* The  `BankingDatabase` is realised as the four DAO interfaces + JDBC classes, and `Bank` holds bank-wide constants.
+
